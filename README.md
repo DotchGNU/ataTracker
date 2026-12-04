@@ -3,8 +3,22 @@
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-%3E%3D3.10-blue.svg)
 
-ataTracker — asphyxia twitching analysis from DeepLabCut pose tracks, from raw video to phase
-durations, with the researcher choosing crops, labels and checkpoints in local review pages.
+ataTracker quantifies the asphyxial cardiac arrest assay: an anaesthetised mouse is exposed to
+CO2 delivered at a constant rate through a regulator while it is video-recorded. The chest and
+head are tracked with DeepLabCut, the motion peaks per second are decoded by a four-state
+left-to-right Poisson hidden Markov model (pre, chest twitching, head twitching, post), and each
+animal gets the end of chest twitching (eoCT) and the end of head twitching (eoHT). The package
+covers the whole path from raw video to these values, with the researcher choosing crops, labels
+and checkpoints in local review pages.
+
+**Publication status:** The study describing this assay is currently under revision.
+
+![ataTracker overview](docs/images/ataTracker-overview.png)
+
+*Left: the CO2 asphyxia set-up, in which an anaesthetised mouse receives CO2 at a constant rate
+through a regulator while being filmed and twitches first with the chest and then with the head;
+right: the pipeline from DeepLabCut tracking of the chest and head to motion peaks per second
+decoded by the four-state Poisson HMM, which gives eoCT and eoHT for each animal.*
 
 An agent layer built on this package (MCP tools with decision gates and decision records) is planned as a separate project, ataAgent.
 
